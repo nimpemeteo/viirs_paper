@@ -1,0 +1,202 @@
+%% Copernicus Publications Manuscript Preparation Template for LaTeX Submissions
+%% ---------------------------------
+%% This template should be used for copernicus.cls
+%% The class file and some style files are bundled in the Copernicus Latex Package, which can be downloaded from the different journal webpages.
+%% For further assistance please contact Copernicus Publications at: production@copernicus.org
+%% https://publications.copernicus.org/for_authors/manuscript_preparation.html
+
+
+%% Please use the following documentclass and journal abbreviations for preprints and final revised papers.
+
+%% 2-column papers and preprints
+\documentclass[tc, manuscript]{copernicus}
+
+
+
+%% Journal abbreviations (please use the same for preprints and final revised papers)
+
+
+% Advances in Geosciences (adgeo)
+% Advances in Radio Science (ars)
+% Advances in Science and Research (asr)
+% Advances in Statistical Climatology, Meteorology and Oceanography (ascmo)
+% Aerosol Research (ar)
+% Annales Geophysicae (angeo)
+% Archives Animal Breeding (aab)
+% Atmospheric Chemistry and Physics (acp)
+% Atmospheric Measurement Techniques (amt)
+% Biogeosciences (bg)
+% Climate of the Past (cp)
+% DEUQUA Special Publications (deuquasp)
+% Earth Surface Dynamics (esurf)
+% Earth System Dynamics (esd)
+% Earth System Science Data (essd)
+% E&G Quaternary Science Journal (egqsj)
+% EGUsphere (egusphere) | This is only for EGUsphere preprints submitted without relation to an EGU journal.
+% European Journal of Mineralogy (ejm)
+% Fossil Record (fr)
+% Geochronology (gchron)
+% Geographica Helvetica (gh)
+% Geoscience Communication (gc)
+% Geoscientific Instrumentation, Methods and Data Systems (gi)
+% Geoscientific Model Development (gmd)
+% History of Geo- and Space Sciences (hgss)
+% Hydrology and Earth System Sciences (hess)
+% Journal of Bone and Joint Infection (jbji)
+% Journal of Micropalaeontology (jm)
+% Journal of Sensors and Sensor Systems (jsss)
+% Magnetic Resonance (mr)
+% Mechanical Sciences (ms)
+% Natural Hazards and Earth System Sciences (nhess)
+% Nonlinear Processes in Geophysics (npg)
+% Ocean Science (os)
+% Polarforschung - Journal of the German Society for Polar Research (polf)
+% Primate Biology (pb)
+% Proceedings of the International Association of Hydrological Sciences (piahs)
+% Safety of Nuclear Waste Disposal (sand)
+% Scientific Drilling (sd)
+% SOIL (soil)
+% Solid Earth (se)
+% State of the Planet (sp)
+% The Cryosphere (tc)
+% Weather and Climate Dynamics (wcd)
+% Web Ecology (we)
+% Wind Energy Science (wes)
+
+
+% \usepackage commands included in the copernicus.cls:
+%\usepackage[german, english]{babel}
+\usepackage{tabularx}
+\usepackage{cancel}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{amsthm}
+\usepackage{float}
+\usepackage{subfig}
+\usepackage{rotating}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xr-hyper}
+
+\providecommand{\introductionname}{}
+\providecommand{\conclusionname}{}
+\externaldocument{main} 
+
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+
+\begin{document}
+
+
+
+
+% --- Add S-prefix to all supplementary elements ---
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\setcounter{equation}{0}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\setcounter{section}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+% ---------------------------------------------------
+
+
+\firstpage{1}
+
+
+
+
+
+
+%\copyrightstatement{TEXT} %% This section is optional and can be used for copyright transfers.
+%\tableofcontents
+
+
+\section{Sensitivity to fractional snow cover threshold}  %% \introduction[modified heading if necessary]
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.7]{./illustrations/fsc_thresh_test.eps} 
+\caption{F1-score, commission and omission error for different values of fractional snow cover threshold used for binarization of test and reference datasets prior to binary score computation. The rest of the settings are the same of Tab. \ref{tab: tab04} and Fig. \ref{fig: fig05}.}
+\label{fig: fsc_thresh}
+\end{figure}
+
+
+\section{Reprojection grid sensitivity analysis}  
+
+\begin{table*}[h!]
+    \caption{As Table 5 but reference Sentinel-2 data are projected into VNP10A1 SIN grid \citep{riggs2023viirs}.}
+    \label{tab: tabs01}
+    
+	\begin{tabular}{p{1.1cm}|p{1.1cm}p{0.9cm}|R{1.5cm}R{1.1cm}|R{1.1cm}R{1.4cm}R{1.4cm}|R{1.2cm}R{1.4cm}}
+        \hline
+        Ref. FSC & Landcover & Aspect & N valid match-ups & \% Snow Cover & $\mathrm{F_1}$ score & Commission Error & Omission Error & Bias [\%] & RMSE [\%] \\
+        \hline
+        1-99\%  & Forest & N & 4.61e+04 & 40.12 & 0.71 & 0.20 & 0.28 & -2.01 & 30.72 \\
+        1-99\%  & Forest & S & 1.23e+04 & 42.05 & 0.80 & 0.15 & 0.19 & -2.01 & 23.79 \\
+        1-99\%  & Open   & N & 6.17e+04 & 69.00 & 0.90 & 0.18 & 0.12 & -1.51 & 23.72 \\
+        1-99\%  & Open   & S & 5.38e+04 & 64.33 & 0.93 & 0.18 & 0.05 & 3.13  & 18.86 \\
+        0-100\% & Forest & N & 2.99e+05 & 8.50  & 0.77 & 0.02 & 0.23 & 0.31  & 13.97 \\
+        0-100\% & Forest & S & 1.91e+05 & 4.32  & 0.87 & 0.01 & 0.13 & -0.16 & 6.66  \\
+        0-100\% & Open   & N & 2.30e+05 & 37.36 & 0.95 & 0.03 & 0.06 & -0.61 & 13.34 \\
+        0-100\% & Open   & S & 3.49e+05 & 18.14 & 0.96 & 0.01 & 0.03 & 0.49  & 7.72  \\
+        \hline
+    \end{tabular}
+   \end{table*}
+
+\section{NDSI-FSC forest specific regression}  
+
+\begin{table*}[t]
+    \caption{As Table 5 but the NDSI-to-FSC converison is performed with the fit found in Figure 7.}
+    \label{tab: tabs02}
+\begin{tabular}{p{1.1cm}|p{1.1cm}p{0.9cm}|R{1.5cm}R{1.1cm}|R{1.1cm}R{1.4cm}R{1.4cm}|R{1.2cm}R{1.4cm}}
+        \hline
+        Ref. FSC & Landcover & Aspect & N valid match-ups & \% Snow Cover & $\mathrm{F_1}$ score & Commission Error & Omission Error & Bias [\%] & RMSE [\%] \\
+        \hline
+        1-99\%  & Forest & N & 4.99e+04 & 39.58 & 0.71 & 0.27 & 0.23 & 4.89  & 33.93 \\
+        1-99\%  & Forest & S & 1.28e+04 & 43.83 & 0.81 & 0.20 & 0.14 & 4.88  & 26.14 \\
+        1-99\%  & Open   & N & 6.58e+04 & 68.07 & 0.90 & 0.15 & 0.13 & -3.96 & 23.32 \\
+        1-99\%  & Open   & S & 5.76e+04 & 65.63 & 0.93 & 0.16 & 0.05 & 1.27  & 17.69 \\
+        0-100\% & Forest & N & 3.18e+05 & 8.41  & 0.75 & 0.03 & 0.20 & 1.43  & 15.23 \\
+        0-100\% & Forest & S & 2.02e+05 & 4.32  & 0.87 & 0.01 & 0.09 & 0.38  & 7.02  \\
+        0-100\% & Open   & N & 2.44e+05 & 36.10 & 0.94 & 0.02 & 0.07 & -1.41 & 13.19 \\
+        0-100\% & Open   & S & 3.69e+05 & 18.27 & 0.96 & 0.01 & 0.03 & 0.16  & 7.32  \\
+        \hline
+    \end{tabular}
+       \end{table*}
+       
+%\section{Cloud mask effect}  %%
+%\begin{table*}[t]
+%    \caption{As Tab. 4 but calculated on the common set of jointly valid pixels among all products.}
+%    \label{tab: tabs01}
+%    
+%    \begin{tabular}{l|R{2cm}R{2cm}|R{1.3cm} R{1.3cm}R{1.3cm}|R{1.3cm}R{1.3cm}}
+%    \hline
+%        Product & N Valid Match-ups &\% Snow Cover & $\mathrm{F_1}$ score & \raggedleft Commission Error & Omission Error & Bias [\%] & RMSE [\%] \\
+%        \hline
+%        
+%        VNP10A1			& 1.81e+06 & 32.2	& 0.92 				& 0.03 				& \bfseries 0.09 	&\bfseries 0.21			&  10.49 \\
+%        VJ110A1 		& 1.81e+06 & 32.2 	& 0.92 				& 0.04 				& \bfseries 0.09 	& 0.63 			& 11.14 \\
+%        MF-FSC-VNP-L3 	& 1.81e+06 & 32.2 	& \bfseries 0.93 	& \bfseries 0.02 	& 0.10 				& -0.29	& \bfseries 10.42 \\
+%        \hline
+%    \end{tabular}
+%\end{table*}
+
+
+%% REFERENCES
+
+\bibliographystyle{copernicus}
+\bibliography{references}
+
+
+
+
+
+\end{document}
