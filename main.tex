@@ -334,7 +334,6 @@ Forest and topographic datasets are used to stratify the snow cover product erro
 
 \subsection{Resampling to a common grid}
 \label{subsec: meth_resampling} 
-
 To perform per pixel comparison, we mosaic and regrid all datasets (VIIRS products and reference Sentinel-2) to a common WGS84/UTM grid with a spatial sampling of 375~m (VIIRS nominal spatial resolution). Although reprojecting both reference and target datasets may introduce an additional resampling error, this choice has concrete advantages as reprojecting any evaluated dataset (regardless of its original projection) is more straightforward than generating multiple reference datasets, one for each different VIIRS product projection. We verified (Table \ref{tab: tabs01}) that the impact of this choice is on the order of 0.5 - 1\% on the results. We treated the uncertainty linked to cloud masks by masking pixels that are even partially covered by a cloud in the reference or target datasets. The same procedure is applied to other unusable classes like missing data, night, out-of-swath pixels, etc. Inland water classes are reprojected using nearest neighbor. The remaining FSC pixels between 0\% and 100\% are resampled via an average interpolation method. In such a scheme, the result is the average of the input grid pixels falling into the output grid pixel. As mentioned in Sect. \ref{subsec: data_nasa}, the NASA products do not provide FSC, but rather the NDSI of snow covered pixels. Therefore, we convert NDSI to fractional snow cover using the "FRA6T" or "Universal relation" (Eq. \ref{eq: salomonson_appel}). Although this equation was fitted for MODIS data using Landsat as reference, it has also been applied to obtain FSC from VIIRS products \citep{stillinger_landsat_2023, jacques-hamilton_measurement_2025}.
 \begin{equation}
     \mathrm{FSC} = -0.01 + 1.45 \, \mathrm{NDSI}
@@ -550,7 +549,7 @@ We evaluated the performance of VIIRS snow products over a large region encompas
 
 
 
-\codedataavailability{The regridded V[NP\textbar J1]10, MF-FSC-V[MP\textbar NP\textbar J1\textbar J2]-L3 datasets over French mountain ranges used in this study are available in  \cite{imperatore_2026_18157029}.
+\codedataavailability{The regridded V[NP\textbar J1]10, MF-FSC-V[MP\textbar NP\textbar J1\textbar J2]-L3 datasets over French mountain ranges used in this study are available in \cite{imperatore_2026_18157029}. In \cite{imperatore_2026_18157029}, we supply the error variance lookup tables for FSC class, forest, aspect, slope and view zenith angle (for MF-FSC-V[MP\textbar NP\textbar J1\textbar J2]-L3).
 The code developed for the processing and analysis, and the generation of figures and tables in this article is available in \cite{imperatore_2026_18773106}. } %% use this section when having data sets and software code available
 
 
